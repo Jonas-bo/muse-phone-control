@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#F2F7F2"
+    android:layoutDirection="rtl">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#14532D"
+        android:gravity="center"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="تطبيق يونس الخاص — يربط تيليفونك بـ Muse"
+        android:textSize="16sp"
+        android:gravity="center"
+        android:layout_marginBottom="24dp" />
+
+    <TextView
+        android:id="@+id/status_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="الحالة: ..."
+        android:textSize="18sp"
+        android:background="#FFFFFF"
+        android:padding="16dp"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:id="@+id/last_command_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="آخر أمر: لا يوجد بعد"
+        android:textSize="16sp"
+        android:background="#FFFFFF"
+        android:padding="16dp"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:id="@+id/time_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="الوقت الآن: ..."
+        android:textSize="16sp"
+        android:background="#FFFFFF"
+        android:padding="16dp"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btn_start_service"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="تشغيل الخدمة"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btn_test_ring"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="تجربة الرنين"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btn_stop_ring"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="إيقاف الرنين"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btn_alarm_permission"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="تفعيل إذن المنبه الدقيق" />
+
+</LinearLayout>
