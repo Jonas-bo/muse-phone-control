@@ -11,12 +11,9 @@ buildscript {
     }
 }
 
-allprojects {
-    repositories {
-        google()
-        mavenCentral()
-    }
-}
+// Project repositories are declared in settings.gradle
+// (dependencyResolutionManagement, FAIL_ON_PROJECT_REPOS), so no
+// allprojects repositories block here.
 
 task clean(type: Delete) {
     delete rootProject.buildDir
