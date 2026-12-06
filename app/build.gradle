@@ -1,0 +1,59 @@
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+// The shared secret is read from (in order):
+//   1. secret.properties in the project root (local builds, git-ignored)
+//   2. environment variable MUSE_LINK_SECRET (GitHub Actions)
+// It is baked into BuildConfig and never printed in logs.
+def loadSecret() {
+    def propsFile = rootProject.file('secret.properties')
+    if (propsFile.exists()) {
+        def props = new Properties()
+        propsFile.withInputStream { props.load(it) }
+        def s = props.getProperty('MUSE_LINK_SECRET')
+        if (s != null && !s.trim().isEmpty()) return s.trim()
+    }
+    def env = System.getenv('MUSE_LINK_SECRET')
+    if (env != null && !env.trim().isEmpty()) return env.trim()
+    return 'CHANGE_ME'
+}
+
+android {
+    namespace 'com.younes.muselink'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.younes.muselink'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        buildConfigField 'String', 'MUSE_SECRET', "\"${loadSecret()}\""
+        buildConfigField 'String', 'COMMANDS_URL', '"https://raw.githubusercontent.com/Jonas-bo/muse-phone-control/main/commands.json"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+        debug {
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.13.1'
+}
