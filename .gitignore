@@ -1,0 +1,9 @@
+.gradle/
+local.properties
+secret.properties
+*.iml
+.idea/
+build/
+app/build/
+.DS_Store
+media-generation-*.webp
