@@ -1,4 +1,10 @@
 // Top-level build file
+// NOTE: buildscript repositories below are for the build-script classpath
+// only and are allowed alongside settings.gradle's FAIL_ON_PROJECT_REPOS.
+// Project repositories live ONLY in settings.gradle
+// (dependencyResolutionManagement). Do NOT re-add an allprojects
+// repositories block — Gradle will fail the build with
+// InvalidUserCodeException ("prefer settings repositories").
 buildscript {
     ext.kotlin_version = '2.0.20'
     repositories {
