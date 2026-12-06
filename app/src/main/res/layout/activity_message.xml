@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#14532D"
+    android:gravity="center"
+    android:layoutDirection="rtl">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="رسالة من Muse"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:gravity="center"
+        android:layout_marginBottom="24dp" />
+
+    <TextView
+        android:id="@+id/message_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="..."
+        android:textSize="26sp"
+        android:textColor="#FFFFFF"
+        android:gravity="center"
+        android:layout_marginBottom="32dp" />
+
+    <Button
+        android:id="@+id/btn_stop_ring_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="إيقاف الرنين"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btn_close_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="إغلاق" />
+
+</LinearLayout>
